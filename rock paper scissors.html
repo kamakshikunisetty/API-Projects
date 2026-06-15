@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle of Choices</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#333;
+}
+
+button{
+    width:90px;
+    height:90px;
+    font-size:40px;
+    margin:10px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#choices{
+    margin-top:20px;
+    font-size:40px;
+}
+
+#result{
+    margin-top:15px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+#score{
+    margin-top:15px;
+    font-size:20px;
+}
+
+.win{
+    color:green;
+}
+
+.lose{
+    color:red;
+}
+
+.draw{
+    color:orange;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>⚔️ Battle of Choices ⚔️</h1>
+
+    <button onclick="play('rock')">🪨</button>
+    <button onclick="play('paper')">📄</button>
+    <button onclick="play('scissors')">✂️</button>
+
+    <div id="choices"></div>
+    <div id="result"></div>
+    <div id="score">Player: 0 | Computer: 0</div>
+
+</div>
+
+<script>
+
+let playerScore = 0;
+let computerScore = 0;
+
+function play(user){
+
+    const choices = ["rock","paper","scissors"];
+    const computer = choices[Math.floor(Math.random() * choices.length)];
+
+    const icons = {
+        rock: "🪨",
+        paper: "📄",
+        scissors: "✂️"
+    };
+
+    document.getElementById("choices").innerHTML =
+        "You: " + icons[user] + " VS " + icons[computer] + " :Computer";
+
+    const rules = {
+        rock: "scissors",
+        paper: "rock",
+        scissors: "paper"
+    };
+
+    const result = document.getElementById("result");
+
+    if(user === computer){
+
+        result.innerHTML = "🤝 It's a Tie!";
+        result.className = "draw";
+
+    }
+    else if(rules[user] === computer){
+
+        playerScore++;
+        result.innerHTML = "🎉 Victory!";
+        result.className = "win";
+
+    }
+    else{
+
+        computerScore++;
+        result.innerHTML = "😈 Computer Wins!";
+        result.className = "lose";
+
+    }
+
+    document.getElementById("score").innerHTML =
+        "Player: " + playerScore + " | Computer: " + computerScore;
+}
+
+</script>
+
+</body>
+</html>
