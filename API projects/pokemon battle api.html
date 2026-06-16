@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pokemon Battle Arena</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #e3f2fd;
+            padding: 20px;
+        }
+
+        .arena{
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 30px;
+        }
+
+        .pokemon{
+            width: 220px;
+        }
+
+        img{
+            width: 150px;
+        }
+
+        .bar{
+            width: 180px;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .health{
+            height: 100%;
+            background: limegreen;
+            width: 100%;
+            transition: width 0.5s;
+        }
+
+        button{
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #1976d2;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        #status{
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        @keyframes attackLeft{
+            0%{transform:translateX(0);}
+            50%{transform:translateX(80px);}
+            100%{transform:translateX(0);}
+        }
+
+        @keyframes attackRight{
+            0%{transform:translateX(0);}
+            50%{transform:translateX(-80px);}
+            100%{transform:translateX(0);}
+        }
+
+        .attack-left{
+            animation: attackLeft 0.6s;
+        }
+
+        .attack-right{
+            animation: attackRight 0.6s;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚔️ Pokemon Battle Arena</h1>
+
+    <div class="arena">
+
+        <div class="pokemon">
+            <h2 id="name1"></h2>
+            <img id="img1">
+            <div class="bar">
+                <div id="hpBar1" class="health"></div>
+            </div>
+            <p id="hp1"></p>
+        </div>
+
+        <div class="pokemon">
+            <h2 id="name2"></h2>
+            <img id="img2">
+            <div class="bar">
+                <div id="hpBar2" class="health"></div>
+            </div>
+            <p id="hp2"></p>
+        </div>
+
+    </div>
+
+    <button onclick="startBattle()">Start Battle</button>
+
+    <h2 id="status"></h2>
+
+    <script>
+
+        const pokemons = [
+            ["Pikachu","https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"],
+            ["Charizard","https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png"],
+            ["Bulbasaur","https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png"],
+            ["Squirtle","https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png"],
+            ["Eevee","https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png"]
+        ];
+
+        async function startBattle(){
+
+            let p1 = pokemons[Math.floor(Math.random()*pokemons.length)];
+            let p2 = pokemons[Math.floor(Math.random()*pokemons.length)];
+
+            while(p1 === p2){
+                p2 = pokemons[Math.floor(Math.random()*pokemons.length)];
+            }
+
+            let hp1 = 100;
+            let hp2 = 100;
+
+            document.getElementById("name1").innerText = p1[0];
+            document.getElementById("img1").src = p1[1];
+
+            document.getElementById("name2").innerText = p2[0];
+            document.getElementById("img2").src = p2[1];
+
+            updateHP(hp1,hp2);
+
+            document.getElementById("status").innerText =
+                "Battle Started!";
+
+            await sleep(1000);
+
+            while(hp1 > 0 && hp2 > 0){
+
+                // Pokemon 1 attacks
+                document.getElementById("img1")
+                    .classList.add("attack-left");
+
+                let damage = Math.floor(Math.random()*20)+10;
+
+                hp2 -= damage;
+
+                if(hp2 < 0) hp2 = 0;
+
+                updateHP(hp1,hp2);
+
+                document.getElementById("status").innerText =
+                    p1[0] + " attacks! 💥 -" + damage + " HP";
+
+                await sleep(700);
+
+                document.getElementById("img1")
+                    .classList.remove("attack-left");
+
+                if(hp2 <= 0) break;
+
+                // Pokemon 2 attacks
+                document.getElementById("img2")
+                    .classList.add("attack-right");
+
+                damage = Math.floor(Math.random()*20)+10;
+
+                hp1 -= damage;
+
+                if(hp1 < 0) hp1 = 0;
+
+                updateHP(hp1,hp2);
+
+                document.getElementById("status").innerText =
+                    p2[0] + " attacks! 💥 -" + damage + " HP";
+
+                await sleep(700);
+
+                document.getElementById("img2")
+                    .classList.remove("attack-right");
+            }
+
+            if(hp1 > 0){
+                document.getElementById("status").innerText =
+                    "🏆 " + p1[0] + " Wins!";
+            }
+            else{
+                document.getElementById("status").innerText =
+                    "🏆 " + p2[0] + " Wins!";
+            }
+        }
+
+        function updateHP(hp1,hp2){
+
+            document.getElementById("hp1").innerText =
+                "HP: " + hp1;
+
+            document.getElementById("hp2").innerText =
+                "HP: " + hp2;
+
+            document.getElementById("hpBar1").style.width =
+                hp1 + "%";
+
+            document.getElementById("hpBar2").style.width =
+                hp2 + "%";
+        }
+
+        function sleep(ms){
+            return new Promise(resolve =>
+                setTimeout(resolve, ms)
+            );
+        }
+
+    </script>
+
+</body>
+</html>
